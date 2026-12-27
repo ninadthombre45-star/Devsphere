@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevSphere | Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+        body{background:#080b18;color:white;min-height:100vh}
+        .sidebar{width:245px;background:#10152a;border-right:1px solid #252c49;padding:28px 18px;position:fixed;height:100vh}
+        .logo{font-size:23px;font-weight:800;color:#a78bfa;margin-bottom:40px}
+        .logo span{color:white}
+        .nav a{display:block;text-decoration:none;color:#9ca3c7;padding:14px 16px;border-radius:10px;margin-bottom:8px}
+        .nav a:hover,.nav a.active{background:linear-gradient(100deg,#713de0,#4264d8);color:white}
+        .main{margin-left:245px;padding:35px 42px}
+        .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+        .top h1{font-size:27px}
+        .profile-hero{background:linear-gradient(120deg,#211747,#14264d);border:1px solid #39305f;border-radius:18px;padding:30px;display:flex;align-items:center;gap:25px;margin-bottom:25px}
+        .avatar{overflow:hidden;margin:auto;width:100px;height:100px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#4264d8);display:flex;align-items:center;justify-content:center;font-size:35px;font-weight:800;border:4px solid #ffffff30}
+        .user-info h2{font-size:25px;margin-bottom:8px}
+        .user-info p{font-size:14px;color:#c1c4e0;margin-bottom:12px}
+        .pill{font-size:11px;background:#34235f;color:#d4c5ff;padding:7px 12px;border-radius:20px}
+        .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+        .panel{background:#11172b;border:1px solid #293250;border-radius:15px;padding:25px;margin-bottom:20px}
+        .panel h3{font-size:18px;margin-bottom:22px}
+        .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+        .stat{background:#171e35;border-radius:12px;padding:17px}
+        .stat p{font-size:12px;color:#9ca3c7;margin-bottom:10px}
+        .stat h2{font-size:25px;color:#c4b5fd}
+        .field{margin-bottom:17px}
+        .field label{display:block;font-size:12px;color:#aeb4d1;margin-bottom:8px}
+        input,textarea,select{width:100%;background:#10172c;border:1px solid #303956;border-radius:9px;padding:12px;color:white;outline:none}
+        textarea{resize:vertical;min-height:100px}
+        input:focus,textarea:focus{border-color:#9270f7}
+        button{border:none;cursor:pointer;border-radius:9px;padding:12px 18px;font-weight:600;color:white;background:linear-gradient(100deg,#8050e8,#4264d8)}
+        button:disabled{opacity:.65;cursor:not-allowed}
+        .skills{display:flex;flex-wrap:wrap;gap:9px}
+        .skills span button{background:none;padding:0 0 0 8px;color:#c4b5fd}
+        .avatar img{width:100%;height:100%;object-fit:cover}
+        .skills span{background:#302454;color:#c4b5fd;padding:9px 13px;border-radius:8px;font-size:12px}
+        .info-row{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #293250;font-size:13px}
+        .info-row span:first-child{color:#929bbd}
+        .info-row span:last-child{color:#d9dcf2;text-align:right;overflow-wrap:anywhere}
+        .setting{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #293250;font-size:13px}
+        .setting p{color:#aeb4d1}
+        .status-message{display:none;margin-top:14px;font-size:13px;line-height:1.5}
+        .muted{font-size:13px;color:#aeb4d1;line-height:1.8}
+        .form-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+        .secondary-button{background:#252d49}
+        @media(max-width:900px){.grid{grid-template-columns:1fr}}
+        @media(max-width:800px){.sidebar{width:190px}.main{margin-left:190px;padding:25px 18px}}
+        @media(max-width:560px){.sidebar{position:relative;width:100%;height:auto;padding:15px}.nav{display:flex;overflow-x:auto}.nav a{white-space:nowrap}.logo{margin-bottom:12px}.main{margin:0;padding:20px}.top{flex-direction:column;align-items:flex-start;gap:10px}.profile-hero{flex-direction:column;text-align:center}.stats{grid-template-columns:1fr}}
+    </style>
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="js/ui.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/look.js"></script>
+    <script src="js/shell.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="logo">Dev<span>Sphere.</span></div>
+    <nav class="nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="projects.html">Projects</a>
+        <a href="chat.html">Chat</a>
+        <a href="diary.html">My Diary</a>
+        <a href="vault.html">Vault</a>
+        <a href="profile.html" class="active">Profile</a>
+        <a href="login.html" id="logoutLink">Logout</a>
+    </nav>
+</aside>
+
+<main class="main">
+    <div class="top">
+        <h1>My Profile</h1>
+        <span style="font-size:13px;color:#aeb4d1">Developer Account</span>
+    </div>
+
+    <section class="profile-hero">
+        <div style="text-align:center">
+            <div class="avatar" id="profileAvatar">D</div>
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+            <div style="display:flex;gap:6px;margin-top:10px;justify-content:center">
+                <button type="button" id="changePhoto" style="padding:7px 10px;font-size:11px">Change photo</button>
+                <button type="button" id="removePhoto" class="secondary-button" style="padding:7px 10px;font-size:11px">Remove</button>
+            </div>
+            <p class="status-message" id="photoMessage" role="status"></p>
+        </div>
+        <div class="user-info">
+            <h2 id="heroFullName">Loading profile...</h2>
+            <p id="heroUsername">@loading</p>
+            <span class="pill">✦ DevSphere Member</span>
+        </div>
+    </section>
+
+    <div class="grid">
+        <div>
+            <section class="panel">
+                <h3>Developer Overview</h3>
+                <div class="stats">
+                    <div class="stat"><p>Projects</p><h2 id="statProjects">--</h2></div>
+                    <div class="stat"><p>Diary Entries</p><h2 id="statDiary">--</h2></div>
+                    <div class="stat"><p>Connections</p><h2 id="statConnections">--</h2></div>
+                </div>
+                <h3 style="margin-bottom:14px">About Me</h3>
+                <p class="muted" id="aboutMe">Loading your bio...</p>
+            </section>
+
+            <section class="panel">
+                <h3>My Skills</h3>
+                <div class="skills" id="skillsList"></div>
+                <form id="skillForm" class="form-actions" style="margin-top:18px">
+                    <input id="skillInput" type="text" maxlength="40" placeholder="Add a skill, e.g. Docker" style="flex:1;width:auto" required>
+                    <button type="submit">Add</button>
+                </form>
+                <p class="status-message" id="skillMessage" role="status"></p>
+            </section>
+
+            <section class="panel">
+                <h3>Edit Profile</h3>
+                <form id="profileForm">
+                    <div class="field">
+                        <label for="fullNameInput">Full Name</label>
+                        <input id="fullNameInput" type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="field">
+                        <label for="usernameInput">Username</label>
+                        <input id="usernameInput" type="text" placeholder="Enter username" required>
+                    </div>
+                    <div class="field">
+                        <label for="emailInput">Email Address</label>
+                        <input id="emailInput" type="email" placeholder="Enter email" required>
+                    </div>
+                    <div class="field">
+                        <label for="bioInput">Bio</label>
+                        <textarea id="bioInput" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="saveButton">Save Changes</button>
+                        <button type="button" class="secondary-button" id="resetButton">Reset</button>
+                    </div>
+                    <p class="status-message" id="formMessage" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </div>
+
+        <div>
+            <section class="panel">
+                <h3>Account Information</h3>
+                <div class="info-row"><span>Username</span><span id="accountUsername">Loading...</span></div>
+                <div class="info-row"><span>Email</span><span id="accountEmail">Loading...</span></div>
+                <div class="info-row"><span>Member Since</span><span id="memberSince">Not available</span></div>
+                <div class="info-row"><span>Account Status</span><span style="color:#86efac">Active</span></div>
+            </section>
+
+            <section class="panel">
+                <h3>Appearance</h3>
+                <div class="ui-seg" role="group" aria-label="Theme">
+                    <button type="button" data-choice="light">☀️ Light</button>
+                    <button type="button" data-choice="dark">🌙 Dark</button>
+                    <button type="button" data-choice="system">💻 System</button>
+                </div>
+                <p class="muted">Applies to every page. Press Ctrl+K for the quick menu.</p>
+            </section>
+
+            <section class="panel">
+                <h3>Profile Strength</h3>
+                <strong id="strengthText">--</strong>
+                <div class="ui-bar"><i id="strengthBar" style="width:0"></i></div>
+                <p class="muted" id="strengthTip"></p>
+            </section>
+        </div>
+    </div>
+</main>
+
+<script>
+    const API_URL = "http://localhost:8081";
+    const userId = localStorage.getItem("userId");
+
+    let originalProfile = null;
+
+    function showFormMessage(message, type) {
+        const messageElement = document.getElementById("formMessage");
+        messageElement.textContent = message;
+        messageElement.style.display = "block";
+        messageElement.style.color = type === "success" ? "#86efac" : "#fca5a5";
+    }
+
+    function formatMemberSince(createdAt) {
+        if (!createdAt) return "Not available";
+
+        const date = new Date(createdAt);
+        if (Number.isNaN(date.getTime())) return "Not available";
+
+        return date.toLocaleDateString(undefined, {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+    }
+
+    function displayProfile(user) {
+        originalProfile = user;
+
+        const fullName = user.fullName || "Developer";
+        const username = user.username || "";
+        const email = user.email || "";
+        const bio = user.bio || "No bio added yet. Use Edit Profile to tell us about yourself.";
+
+        document.getElementById("heroFullName").textContent = fullName;
+        document.getElementById("heroUsername").textContent = username ? "@" + username : "@developer";
+        showAvatar(fullName);
+        skills = user.skills ? user.skills.split(",") : [];
+        renderSkills();
+
+        document.getElementById("aboutMe").textContent = bio;
+
+        document.getElementById("accountUsername").textContent = username ? "@" + username : "Not set";
+        document.getElementById("accountEmail").textContent = email || "Not set";
+        document.getElementById("memberSince").textContent = formatMemberSince(user.createdAt);
+
+        document.getElementById("fullNameInput").value = user.fullName || "";
+        document.getElementById("usernameInput").value = user.username || "";
+        document.getElementById("emailInput").value = user.email || "";
+        document.getElementById("bioInput").value = user.bio || "";
+    }
+
+    function loadProfile() {
+        if (!userId) {
+            document.getElementById("heroFullName").textContent = "No logged-in user";
+            document.getElementById("heroUsername").textContent = "Please log in again";
+            document.getElementById("aboutMe").textContent = "Your login session was not found. Please log in to view your profile.";
+            showFormMessage("User ID is missing from localStorage. Please log in again.", "error");
+            document.getElementById("saveButton").disabled = true;
+            return;
+        }
+
+        fetch(`${API_URL}/profile/${encodeURIComponent(userId)}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(response.status === 404 ? "User profile was not found." : "Unable to load profile. Server returned " + response.status);
+                }
+                return response.json();
+            })
+            .then(user => {
+                displayProfile(user);
+            })
+            .catch(error => {
+                console.error("Profile loading error:", error);
+                document.getElementById("heroFullName").textContent = "Unable to load profile";
+                document.getElementById("heroUsername").textContent = "Please check your connection";
+                document.getElementById("aboutMe").textContent = error.message;
+                showFormMessage(error.message, "error");
+            });
+    }
+
+    document.getElementById("profileForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        if (!userId) {
+            showFormMessage("Please log in again. Your user ID is missing.", "error");
+            return;
+        }
+
+        const updatedProfile = {
+            fullName: document.getElementById("fullNameInput").value.trim(),
+            username: document.getElementById("usernameInput").value.trim(),
+            email: document.getElementById("emailInput").value.trim(),
+            bio: document.getElementById("bioInput").value.trim()
+        };
+
+        if (!updatedProfile.fullName || !updatedProfile.username || !updatedProfile.email) {
+            showFormMessage("Full name, username and email are required.", "error");
+            return;
+        }
+
+        const saveButton = document.getElementById("saveButton");
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+        document.getElementById("formMessage").style.display = "none";
+
+        fetch(`${API_URL}/profile/${encodeURIComponent(userId)}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(updatedProfile)
+        })
+            .then(response => {
+                if (!response.ok) {
+                    return response.text().then(message => {
+                        throw new Error(message || "Unable to update profile.");
+                    });
+                }
+                return response.json();
+            })
+            .then(user => {
+                displayProfile(user);
+                localStorage.setItem("username", user.username);
+                showFormMessage("Profile updated successfully!", "success");
+            })
+            .catch(error => {
+                console.error("Profile update error:", error);
+                showFormMessage(error.message || "Something went wrong while saving.", "error");
+            })
+            .then(() => {
+                saveButton.disabled = false;
+                saveButton.textContent = "Save Changes";
+            });
+    });
+
+    document.getElementById("resetButton").addEventListener("click", function() {
+        if (originalProfile) {
+            displayProfile(originalProfile);
+            showFormMessage("Changes reset to the last saved profile.", "success");
+        }
+    });
+
+    document.getElementById("logoutLink").addEventListener("click", function() {
+        localStorage.removeItem("userId");
+        localStorage.removeItem("username");
+    });
+
+    // ---------- stats, skills, photo ----------
+    let skills = [];
+    const base = `${API_URL}/profile/${encodeURIComponent(userId)}`;
+    const byId = id => document.getElementById(id);
+
+    function note(id, text, ok) {
+        const el = byId(id);
+        el.textContent = text;
+        el.style.display = text ? "block" : "none";
+        el.style.color = ok ? "#86efac" : "#fca5a5";
+    }
+
+    function loadStats() {
+        fetch(`${base}/stats`)
+            .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+            .then(s => {
+                byId("statProjects").textContent = s.projects;
+                byId("statDiary").textContent = s.diaryEntries;
+                byId("statConnections").textContent = s.connections;
+            })
+            .catch(() => console.error("Could not load stats"));
+    }
+
+    function updateStrength() {
+        const checks = [
+            ["add your full name", originalProfile?.fullName],
+            ["write a bio", originalProfile?.bio],
+            ["add at least 3 skills", skills.length >= 3],
+            ["upload a photo", byId("profileAvatar").querySelector("img")]
+        ];
+        const missing = checks.filter(c => !c[1]).map(c => c[0]);
+        const score = 100 - missing.length * 25;
+        byId("strengthText").textContent = score + "% complete";
+        byId("strengthBar").style.width = score + "%";
+        byId("strengthTip").textContent = missing.length ? "Next: " + missing[0] + "." : "Your profile is complete 🎉";
+    }
+
+    function renderSkills() {
+        updateStrength();
+        const list = byId("skillsList");
+        list.textContent = skills.length ? "" : "No skills added yet.";
+        skills.forEach(skill => {
+            const tag = document.createElement("span");
+            tag.textContent = skill;
+            const x = document.createElement("button");
+            x.type = "button";
+            x.textContent = "×";
+            x.setAttribute("aria-label", "Remove " + skill);
+            x.onclick = () => saveSkills(skills.filter(s => s !== skill));
+            tag.appendChild(x);
+            list.appendChild(tag);
+        });
+    }
+
+    function saveSkills(next) {
+        return fetch(`${base}/skills`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ skills: next })
+        })
+            .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+            .then(saved => {
+                skills = saved;
+                if (originalProfile) originalProfile.skills = saved.join(",");
+                renderSkills();
+                note("skillMessage", "Skills saved.", true);
+            })
+            .catch(() => note("skillMessage", "Could not save skills.", false));
+    }
+
+    byId("skillForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const value = byId("skillInput").value.replace(/,/g, " ").trim();
+        if (!value) return;
+        if (skills.some(s => s.toLowerCase() === value.toLowerCase())) {
+            note("skillMessage", "That skill is already listed.", false);
+            return;
+        }
+        saveSkills([...skills, value]).then(() => byId("skillForm").reset());
+    });
+
+    function showAvatar(fullName) {
+        const box = byId("profileAvatar");
+        box.textContent = fullName.trim().charAt(0).toUpperCase() || "D";
+        const img = new Image();
+        img.alt = "Profile photo";
+        img.onload = () => { box.replaceChildren(img); updateStrength(); };
+        img.onerror = updateStrength;
+        img.src = `${base}/photo?t=${Date.now()}`;
+    }
+
+    byId("changePhoto").onclick = () => byId("photoInput").click();
+
+    byId("photoInput").addEventListener("change", event => {
+        const file = event.target.files[0];
+        event.target.value = "";
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) {
+            note("photoMessage", "Image must be 2 MB or smaller.", false);
+            return;
+        }
+        const data = new FormData();
+        data.append("file", file);
+        fetch(`${base}/photo`, { method: "POST", body: data })
+            .then(async r => { if (!r.ok) throw new Error(await r.text()); })
+            .then(() => {
+                showAvatar(originalProfile?.fullName || "D");
+                note("photoMessage", "Photo updated.", true);
+            })
+            .catch(e => note("photoMessage", e.message || "Upload failed.", false));
+    });
+
+    byId("removePhoto").onclick = () => {
+        fetch(`${base}/photo`, { method: "DELETE" })
+            .then(r => {
+                if (!r.ok) throw new Error();
+                showAvatar(originalProfile?.fullName || "D");
+                note("photoMessage", "Photo removed.", true);
+            })
+            .catch(() => note("photoMessage", "Could not remove photo.", false));
+    };
+
+    loadProfile();
+    if (userId) loadStats();
+</script>
+</body>
+</html>

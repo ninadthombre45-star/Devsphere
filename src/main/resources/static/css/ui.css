@@ -1,0 +1,33 @@
+/* Shared polish for every page */
+:root{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="light"] body{background:#f4f5fb;color:#1c1b33}
+:root[data-theme="light"] [style*="#aeb4d1"],:root[data-theme="light"] [style*="#8886a3"]{color:#5b6080!important}
+:root[data-theme="light"] [style*="#86efac"]{color:#15803d!important}
+:root[data-theme="light"] .status-message[style*="134, 239, 172"]{color:#15803d!important}
+:root[data-theme="light"] .status-message[style*="252, 165, 165"]{color:#b91c1c!important}
+
+a,button,input,select,textarea{transition:background-color .2s,border-color .2s,transform .2s,box-shadow .2s}
+:focus-visible{outline:2px solid #8b5cf6;outline-offset:2px}
+button:not(:disabled):active{transform:scale(.96)}
+.panel,.stat-card,.stat,.hero,.profile-hero{animation:ui-in .45s ease backwards}
+.panel:hover,.stat:hover{box-shadow:0 10px 30px rgba(80,60,180,.16)}
+.stat{transition:transform .2s}.stat:hover{transform:translateY(-3px)}
+@keyframes ui-in{from{opacity:0}}
+
+.ui-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:900}
+.ui-fab button,.ui-seg button,.ui-pal button{font:600 13px Inter,sans-serif;cursor:pointer;border-radius:10px;border:1px solid #8b5cf666;background:#171a33;color:#eee;padding:10px 13px}
+.ui-seg{display:flex;gap:6px;margin:10px 0 14px}
+.ui-seg button{flex:1}
+.ui-seg button[aria-pressed="true"]{background:linear-gradient(100deg,#8050e8,#4264d8);color:#fff}
+.ui-pal{position:fixed;inset:0;background:#0008;z-index:1000;display:flex;justify-content:center;align-items:flex-start;padding:14vh 16px}
+.ui-pal[hidden]{display:none}
+.ui-box{width:100%;max-width:440px;background:#141830;border:1px solid #8b5cf655;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.ui-box input{padding:12px;border-radius:9px;border:1px solid #8b5cf655;background:#0e1122;color:#fff;outline:none}
+.ui-box button{text-align:left}
+.ui-bar{height:8px;border-radius:8px;background:#8b5cf633;overflow:hidden;margin:10px 0}
+.ui-bar i{display:block;height:100%;background:linear-gradient(90deg,#8050e8,#4264d8);transition:width .6s}
+:root[data-theme="light"] .ui-fab button,:root[data-theme="light"] .ui-seg button[aria-pressed="false"],:root[data-theme="light"] .ui-pal button{background:#fff;color:#1c1b33}
+:root[data-theme="light"] .ui-box{background:#f4f5fb}
+:root[data-theme="light"] .ui-box input{background:#fff;color:#1c1b33}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevSphere | Create Account</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 20px;
+            overflow-x: hidden;
+            background:
+                    radial-gradient(circle at 15% 20%, rgba(117, 65, 255, 0.22), transparent 35%),
+                    radial-gradient(circle at 85% 80%, rgba(38, 100, 255, 0.18), transparent 35%),
+                    linear-gradient(135deg, #080817, #11102b 55%, #080817);
+            color: white;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.18;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: #873bff;
+            top: -120px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #315dff;
+            bottom: -120px;
+            right: -100px;
+        }
+
+        .signup-container {
+            width: 100%;
+            max-width: 465px;
+            padding: 42px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            background: rgba(19, 18, 43, 0.78);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow:
+                    0 25px 70px rgba(0, 0, 0, 0.45),
+                    0 0 35px rgba(128, 75, 255, 0.10);
+            animation: appear 0.7s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 9px;
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, #a879ff, #6c8cff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a6a5c1;
+            font-size: 13px;
+            margin-bottom: 32px;
+        }
+
+        .heading {
+            font-size: 25px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 9px;
+        }
+
+        .description {
+            color: #9998b5;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 29px;
+        }
+
+        .input-group {
+            margin-bottom: 19px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            color: #d4d1e9;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            outline: none;
+            background: rgba(255, 255, 255, 0.045);
+            color: white;
+            font-size: 14px;
+            transition: 0.25s ease;
+        }
+
+        .input-group input::placeholder {
+            color: #77758f;
+        }
+
+        .input-group input:focus {
+            border-color: #9365ff;
+            background: rgba(139, 92, 246, 0.08);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.13);
+        }
+
+        .signup-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(110deg, #8247f5, #536dff);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 8px 25px rgba(111, 75, 255, 0.25);
+        }
+
+        .signup-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(111, 75, 255, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .signup-button:active {
+            transform: scale(0.98);
+        }
+
+        .signup-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-top: 17px;
+            line-height: 1.5;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            color: #7df0b0;
+            background: rgba(34, 197, 94, 0.10);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+        }
+
+        .message.error {
+            color: #ff8d9a;
+            background: rgba(239, 68, 68, 0.10);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #a6a5c1;
+        }
+
+        .login-link a {
+            color: #a985ff;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .login-link a:hover {
+            color: #c4aaff;
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            color: #65637e;
+            font-size: 11px;
+        }
+
+        @media (max-width: 500px) {
+            .signup-container {
+                padding: 32px 24px;
+            }
+
+            .heading {
+                font-size: 23px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="js/ui.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/look.js"></script>
+    <script src="js/shell.js"></script>
+</head>
+
+<body>
+
+<div class="signup-container">
+
+    <div class="logo">Dev<span>Sphere</span></div>
+    <p class="subtitle">Your space. Your code. Your community.</p>
+
+    <h1 class="heading">Create Account</h1>
+    <p class="description">Join the developer community and start building.</p>
+
+    <form id="signupForm">
+
+        <div class="input-group">
+            <label for="signupName">Full Name</label>
+            <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Enter your full name"
+                    required
+            >
+        </div>
+
+        <div class="input-group">
+            <label for="signupUsername">Username</label>
+            <input
+                    type="text"
+                    id="signupUsername"
+                    placeholder="Choose a username"
+                    required
+            >
+        </div>
+
+        <div class="input-group">
+            <label for="signupEmail">Email Address</label>
+            <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Enter your email"
+                    required
+            >
+        </div>
+
+        <div class="input-group">
+            <label for="signupPassword">Password</label>
+            <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Create a password"
+                    required
+                    minlength="8"
+            >
+        </div>
+
+        <button type="submit" class="signup-button" id="signupButton">
+            Create Account
+        </button>
+
+        <div id="signupMessage" class="message"></div>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="login.html">Sign In</a>
+    </div>
+
+    <div class="footer">
+        © 2026 DevSphere. Built for developers.
+    </div>
+
+</div>
+
+<script>
+
+    const showMessage = (id, text, type) => {
+        const msg = document.getElementById(id);
+        msg.innerText = text;
+        msg.className = "message " + type + " show";
+    };
+
+    const signupForm = document.getElementById("signupForm");
+
+    signupForm.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        const signupData = {
+            fullName: document.getElementById("signupName").value,
+            username: document.getElementById("signupUsername").value,
+            email: document.getElementById("signupEmail").value,
+            password: document.getElementById("signupPassword").value
+        };
+
+        const button = document.getElementById("signupButton");
+
+        button.disabled = true;
+        button.innerText = "Creating Account...";
+
+        fetch("http://localhost:8081/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(signupData)
+        })
+
+            .then(response => response.text())
+
+            .then(result => {
+
+                if (result === "Registered Successfully") {
+
+                    showMessage(
+                        "signupMessage",
+                        "Account created successfully! Please login.",
+                        "success"
+                    );
+
+                    window.location.href = "login.html";
+
+                } else {
+
+                    showMessage(
+                        "signupMessage",
+                        result,
+                        "error"
+                    );
+
+                    button.disabled = false;
+                    button.innerText = "Create Account";
+                }
+
+            })
+
+            .catch(error => {
+
+                showMessage(
+                    "signupMessage",
+                    "Error connecting to server. Please try again.",
+                    "error"
+                );
+
+                console.error("Signup error:", error);
+
+                button.disabled = false;
+                button.innerText = "Create Account";
+
+            });
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+/* One design system for every page. Loaded last, so it wins over page styles. */
+:root{--bg:#0b0d1a;--surface:#14172b;--surface2:#1c2039;--line:#2a2f50;--text:#eef0fc;--muted:#9aa1c4;--accent:#7c5cf5;--grad:linear-gradient(110deg,#8b5cf6,#4f6ef7)}
+:root[data-theme="light"]{--bg:#f3f4fb;--surface:#fff;--surface2:#eef0f9;--line:#dde0f0;--text:#191b33;--muted:#5d6385}
+html body{background:radial-gradient(circle at 12% 0,rgba(139,92,246,.14),transparent 38%),radial-gradient(circle at 100% 100%,rgba(79,110,247,.12),transparent 38%),var(--bg)!important;background-attachment:fixed!important;color:var(--text)!important}
+
+/* floating dock */
+html body.has-shell{display:block!important;padding:0 0 100px}
+body.has-shell .sidebar{display:none!important}
+body.has-shell .main,body.has-shell .main-content{margin:0 auto!important;width:100%!important;max-width:1280px;padding:32px!important}
+body.has-shell .layout,body.has-shell .app-container{display:block!important}
+body.has-shell .chat-layout{height:calc(100dvh - 100px)}
+.shell{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:0 18px 45px #0005;z-index:800}
+.shell a{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-width:46px;height:46px;padding:0 12px;border-radius:18px;text-decoration:none;color:var(--text);font:600 14px Inter,sans-serif;font-size:19px}
+.shell a span{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:8px;background:var(--text);color:var(--bg);font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.shell a:is(:hover,:focus-visible){transform:translateY(-10px) scale(1.18);background:var(--surface2)}
+.shell a:is(:hover,:focus-visible) span{opacity:1}
+.shell a[aria-current]{background:var(--grad);color:#fff}
+.shell a[aria-current]:not(:hover) span{position:static;transform:none;opacity:1;background:none;color:#fff;padding:0;font-size:13px}
+.shell .out{color:#e5566b}
+.shell .ui-fab{position:static;padding-left:8px;border-left:1px solid var(--line)}
+body .shell .ui-fab select{max-width:160px}
+
+/* surfaces */
+body :is(.panel,.stat,.stat-card,.project-card,.vault-card,.entry,.empty,.toolbar,.tools,.contacts-panel,.conversation-panel,.modal-content,.modal:not(:has(.modal-content)),.login-card,.signup-card){background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--text)!important;border-radius:18px!important}
+body :is(.hero,.profile-hero,.welcome:not(.topbar .welcome)){background:linear-gradient(120deg,rgba(139,92,246,.22),rgba(79,110,247,.14)),var(--surface)!important;border:1px solid var(--line)!important;border-radius:20px!important}
+body :is(.chat-header,.message-form,.contacts-header){border-color:var(--line)!important;background:transparent!important}
+body :is(h1,h2,h3,h4,h5,strong,label){color:var(--text)!important;-webkit-text-fill-color:currentColor}
+body :is(p,small,.message-time,.entry-date,.nav-label){color:var(--muted)!important}
+body :is(input,textarea,select){background:var(--surface2)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:11px!important}
+body ::placeholder{color:var(--muted)!important}
+body :is(.create-btn,.modal-submit,.login-button,.signup-button,.hero-button,.message-form button,button[type=submit],.categories button.active){background:var(--grad)!important;color:#fff!important;border:0!important}
+body :is(.secondary,.secondary-button,.categories button:not(.active),.action-button){background:var(--surface2)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+body :is(.tag,.category,.status,.pill,.symbol,.skills>span){background:rgba(139,92,246,.16)!important;color:var(--text)!important}
+body .contact-item{color:var(--text)!important;background:transparent!important}
+body .contact-item:is(:hover,.selected){background:var(--surface2)!important}
+body .message-bubble{background:var(--surface2)!important;color:var(--text)!important}
+body .mine .message-bubble{background:var(--grad)!important;color:#fff!important}
+
+/* interaction */
+body :is(.stat,.stat-card,.project-card,.vault-card,.entry){position:relative;transition:transform .2s,box-shadow .2s}
+body :is(.stat,.stat-card,.project-card,.vault-card,.entry):hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(80,60,180,.22);background-image:radial-gradient(240px at var(--x,50%) var(--y,50%),rgba(139,92,246,.16),transparent)!important}
+
+@media(max-width:900px){
+html body.has-shell{padding-bottom:150px}
+body.has-shell .main,body.has-shell .main-content{padding:18px!important}
+body.has-shell .chat-layout{height:calc(100dvh - 150px)}
+.shell{flex-wrap:wrap;justify-content:center;width:calc(100vw - 16px);gap:2px}
+.shell a{min-width:38px;padding:0 8px}
+.shell a[aria-current] span{display:none}
+.shell .ui-fab{border:0;padding:0}
+}
+
+/* Project cards: readable tags and buttons in both themes */
+body .tech-stack,body .tech-stack *{color:var(--text)!important}
+body .project-card .actions button{background:var(--surface2)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+body .project-card .actions button:hover{border-color:var(--accent)!important}
+body .tools{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none}

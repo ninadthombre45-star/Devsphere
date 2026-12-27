@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevSphere | My Diary</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+        body{background:#080b18;color:#fff;min-height:100vh}
+        .layout{display:flex;min-height:100vh}
+        .sidebar{width:245px;background:#10152a;border-right:1px solid #252c49;padding:28px 18px;position:fixed;height:100vh}
+        .logo{font-size:23px;font-weight:800;margin-bottom:40px;color:#a78bfa}
+        .logo span{color:#fff}
+        .nav a{display:block;text-decoration:none;color:#9ca3c7;padding:14px 16px;border-radius:10px;margin-bottom:8px;transition:.2s}
+        .nav a:hover,.nav a.active{background:linear-gradient(100deg,#713de0,#4264d8);color:white}
+        .main{margin-left:245px;width:calc(100% - 245px);padding:35px 42px}
+        .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+        .topbar h1{font-size:27px}
+        .profile{color:#b7b9d3;font-size:14px}
+        .welcome{padding:30px;border:1px solid #39305f;border-radius:18px;background:linear-gradient(120deg,#211747,#14264d);margin-bottom:28px}
+        .welcome h2{font-size:24px;margin-bottom:10px}
+        .welcome p{color:#c1c4e0;font-size:14px}
+        .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:30px}
+        .stat{background:#11172b;border:1px solid #252e4c;border-radius:15px;padding:22px}
+        .stat p{font-size:13px;color:#9ca3c7;margin-bottom:12px}
+        .stat h2{font-size:29px;color:#c4b5fd}
+        .toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px;flex-wrap:wrap}
+        .toolbar h2{font-size:20px}
+        .controls{display:flex;gap:10px;flex-wrap:wrap}
+        input,select,textarea{background:#10172c;border:1px solid #303956;border-radius:9px;padding:12px;color:white;outline:none;width:100%}
+        input:focus,select:focus,textarea:focus{border-color:#9270f7}
+        .search{width:220px}
+        select{width:160px}
+        button{border:none;cursor:pointer;border-radius:9px;padding:12px 17px;font-weight:600;color:white;background:linear-gradient(100deg,#8050e8,#4264d8)}
+        button:hover{filter:brightness(1.15)}
+        .entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+        .entry{background:#11172b;border:1px solid #293250;border-radius:15px;padding:20px;transition:.2s}
+        .entry:hover{transform:translateY(-3px);border-color:#8050e8}
+        .entry h3{font-size:17px;margin-bottom:10px;overflow-wrap:anywhere}
+        .entry p{color:#aeb4d1;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+        .category{display:inline-block;font-size:11px;background:#33265d;color:#c4b5fd;padding:6px 10px;border-radius:20px;margin-bottom:14px}
+        .entry-date{font-size:11px;color:#747eaa;margin-top:15px}
+        .entry-actions{display:flex;gap:8px;margin-top:17px}
+        .entry-actions button{font-size:12px;padding:9px 12px}
+        .delete{background:#762e4c}
+        .empty{text-align:center;color:#929bbd;padding:60px 15px;grid-column:1/-1;background:#11172b;border:1px dashed #394366;border-radius:15px}
+        .modal{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:center;justify-content:center;padding:18px}
+        .modal-content{width:100%;max-width:510px;background:#131a31;border:1px solid #41466c;border-radius:17px;padding:27px}
+        .modal-content h2{margin-bottom:22px}
+        .field{margin-bottom:16px}
+        .field label{display:block;font-size:13px;color:#b8bdd8;margin-bottom:8px}
+        textarea{resize:vertical;min-height:140px}
+        .modal-buttons{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+        .secondary{background:#303956}
+        .message{font-size:13px;margin-top:12px;min-height:18px;color:#fca5a5}
+        @media(max-width:800px){
+            .sidebar{width:190px}.main{margin-left:190px;width:calc(100% - 190px);padding:25px 18px}
+            .stats{grid-template-columns:1fr}
+        }
+        @media(max-width:560px){
+            .sidebar{width:100%;height:auto;position:relative;padding:15px}
+            .layout{display:block}.logo{margin-bottom:12px}
+            .nav{display:flex;overflow-x:auto;gap:5px}.nav a{white-space:nowrap;padding:10px}
+            .main{margin:0;width:100%;padding:20px}
+            .topbar{align-items:flex-start;gap:10px;flex-direction:column}
+            .search{width:100%}.controls{width:100%}.controls select{flex:1}
+        }
+    </style>
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="js/ui.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/look.js"></script>
+    <script src="js/shell.js"></script>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Dev<span>Sphere.</span></div>
+        <nav class="nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="projects.html">Projects</a>
+            <a href="chat.html">Chat</a>
+            <a href="diary.html" class="active">My Diary</a>
+            <a href="vault.html">Vault</a>
+            <a href="profile.html">Profile</a>
+            <a href="#" id="logoutLink">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h1>My Diary</h1>
+            <div class="profile">Welcome, <span id="profileName">Developer</span></div>
+        </div>
+
+        <section class="welcome">
+            <h2>Your Developer Journal ✨</h2>
+            <p>Record your learning journey, project progress, bugs and ideas. Every small step counts.</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat">
+                <p>Total Entries</p>
+                <h2 id="totalEntries">0</h2>
+            </div>
+            <div class="stat">
+                <p>This Month</p>
+                <h2 id="monthlyEntries">0</h2>
+            </div>
+            <div class="stat">
+                <p>Categories Used</p>
+                <h2 id="categoryCount">0</h2>
+            </div>
+        </section>
+
+        <section class="toolbar">
+            <h2>Your Entries</h2>
+            <div class="controls">
+                <input type="text" id="searchEntries" class="search" placeholder="Search entries...">
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Learning">Learning</option>
+                    <option value="Projects">Projects</option>
+                    <option value="Bugs">Bugs</option>
+                    <option value="Ideas">Ideas</option>
+                    <option value="Personal">Personal</option>
+                </select>
+                <button id="newEntryBtn">+ New Entry</button>
+            </div>
+        </section>
+
+        <section class="entries" id="entriesContainer">
+            <div class="empty">Loading your diary entries...</div>
+        </section>
+
+    </main>
+</div>
+
+<div class="modal" id="entryModal">
+    <div class="modal-content">
+        <h2 id="modalTitle">New Diary Entry</h2>
+
+        <form id="diaryForm">
+            <input type="hidden" id="entryId">
+
+            <div class="field">
+                <label for="entryTitle">Entry Title</label>
+                <input type="text" id="entryTitle" maxlength="150" required placeholder="What did you learn today?">
+            </div>
+
+            <div class="field">
+                <label for="entryCategory">Category</label>
+                <select id="entryCategory" required>
+                    <option value="Learning">Learning</option>
+                    <option value="Projects">Projects</option>
+                    <option value="Bugs">Bugs</option>
+                    <option value="Ideas">Ideas</option>
+                    <option value="Personal">Personal</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="entryDescription">Your Note</label>
+                <textarea id="entryDescription" maxlength="5000" required placeholder="Write your thoughts..."></textarea>
+            </div>
+
+            <div class="message" id="formMessage"></div>
+
+            <div class="modal-buttons">
+                <button type="button" class="secondary" id="cancelBtn">Cancel</button>
+                <button type="submit" id="saveEntryBtn">Save Entry</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const API_URL = "http://localhost:8081";
+
+    const userId = localStorage.getItem("userId");
+    const username = localStorage.getItem("username");
+
+    let diaryEntries = [];
+
+    const entriesContainer = document.getElementById("entriesContainer");
+    const entryModal = document.getElementById("entryModal");
+    const diaryForm = document.getElementById("diaryForm");
+
+    if (!userId) {
+        alert("Please login first.");
+        window.location.href = "login.html";
+    }
+
+    document.getElementById("profileName").textContent = username || "Developer";
+
+    document.getElementById("logoutLink").addEventListener("click", function(e) {
+        e.preventDefault();
+        localStorage.removeItem("userId");
+        localStorage.removeItem("username");
+        window.location.href = "login.html";
+    });
+
+    function loadEntries() {
+        fetch(`${API_URL}/api/diary/user/${userId}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Unable to load diary entries.");
+                }
+                return response.json();
+            })
+            .then(data => {
+                diaryEntries = data;
+                displayEntries();
+                updateStats();
+            })
+            .catch(error => {
+                console.error(error);
+                entriesContainer.innerHTML = `<div class="empty">Could not load entries. Please check whether the backend is running.</div>`;
+            });
+    }
+
+    function displayEntries() {
+        const search = document.getElementById("searchEntries").value.toLowerCase();
+        const category = document.getElementById("categoryFilter").value;
+
+        const filtered = diaryEntries.filter(entry => {
+            const matchesSearch =
+                entry.title.toLowerCase().includes(search) ||
+                entry.note.toLowerCase().includes(search);
+
+            const matchesCategory =
+                category === "All" || entry.category === category;
+
+            return matchesSearch && matchesCategory;
+        });
+
+        if (filtered.length === 0) {
+            entriesContainer.innerHTML = `<div class="empty">No diary entries found. Create your first entry!</div>`;
+            return;
+        }
+
+        entriesContainer.innerHTML = "";
+
+        filtered.forEach(entry => {
+            const card = document.createElement("article");
+            card.className = "entry";
+
+            const title = document.createElement("h3");
+            title.textContent = entry.title;
+
+            const categoryBadge = document.createElement("span");
+            categoryBadge.className = "category";
+            categoryBadge.textContent = entry.category;
+
+            const note = document.createElement("p");
+            note.textContent = entry.note;
+
+            const date = document.createElement("div");
+            date.className = "entry-date";
+            date.textContent = entry.createdAt
+                ? new Date(entry.createdAt).toLocaleString()
+                : "";
+
+            const actions = document.createElement("div");
+            actions.className = "entry-actions";
+
+            const editButton = document.createElement("button");
+            editButton.textContent = "Edit";
+            editButton.addEventListener("click", () => editEntry(entry));
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete";
+            deleteButton.addEventListener("click", () => deleteEntry(entry.id));
+
+            actions.append(editButton, deleteButton);
+            card.append(categoryBadge, title, note, date, actions);
+            entriesContainer.appendChild(card);
+        });
+    }
+
+    function updateStats() {
+        document.getElementById("totalEntries").textContent = diaryEntries.length;
+
+        const now = new Date();
+        const monthly = diaryEntries.filter(entry => {
+            if (!entry.createdAt) return false;
+            const date = new Date(entry.createdAt);
+            return date.getMonth() === now.getMonth() &&
+                date.getFullYear() === now.getFullYear();
+        });
+
+        document.getElementById("monthlyEntries").textContent = monthly.length;
+
+        const categories = new Set(diaryEntries.map(entry => entry.category));
+        document.getElementById("categoryCount").textContent = categories.size;
+    }
+
+    document.getElementById("newEntryBtn").addEventListener("click", function() {
+        diaryForm.reset();
+        document.getElementById("entryId").value = "";
+        document.getElementById("modalTitle").textContent = "New Diary Entry";
+        document.getElementById("formMessage").textContent = "";
+        entryModal.style.display = "flex";
+    });
+
+    function closeModal() {
+        entryModal.style.display = "none";
+    }
+
+    document.getElementById("cancelBtn").addEventListener("click", closeModal);
+
+    function editEntry(entry) {
+        document.getElementById("entryId").value = entry.id;
+        document.getElementById("entryTitle").value = entry.title;
+        document.getElementById("entryCategory").value = entry.category;
+        document.getElementById("entryDescription").value = entry.note;
+
+        document.getElementById("modalTitle").textContent = "Edit Diary Entry";
+        document.getElementById("formMessage").textContent = "";
+        entryModal.style.display = "flex";
+    }
+
+    diaryForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const entryId = document.getElementById("entryId").value;
+
+        const diaryData = {
+            title: document.getElementById("entryTitle").value.trim(),
+            category: document.getElementById("entryCategory").value,
+            note: document.getElementById("entryDescription").value.trim(),
+            userId: Number(userId)
+        };
+
+        if (!diaryData.title || !diaryData.note) {
+            document.getElementById("formMessage").textContent = "Please fill all fields.";
+            return;
+        }
+
+        const url = entryId
+            ? `${API_URL}/api/diary/${entryId}?userId=${userId}`
+            : `${API_URL}/api/diary`;
+
+        const method = entryId ? "PUT" : "POST";
+
+        document.getElementById("saveEntryBtn").disabled = true;
+
+        fetch(url, {
+            method: method,
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(diaryData)
+        })
+            .then(response => {
+                if (!response.ok) throw new Error("Request failed");
+                return response.text();
+            })
+            .then(result => {
+                if (result.includes("Successfully")) {
+                    closeModal();
+                    loadEntries();
+                } else {
+                    document.getElementById("formMessage").textContent = result;
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                document.getElementById("formMessage").textContent = "Something went wrong. Please try again.";
+            })
+            .finally(() => {
+                document.getElementById("saveEntryBtn").disabled = false;
+            });
+    });
+
+    function deleteEntry(entryId) {
+        if (!confirm("Are you sure you want to delete this entry?")) return;
+
+        fetch(`${API_URL}/api/diary/${entryId}?userId=${userId}`, {
+            method: "DELETE"
+        })
+            .then(response => {
+                if (!response.ok) throw new Error("Delete failed");
+                return response.text();
+            })
+            .then(result => {
+                if (result.includes("Successfully")) {
+                    loadEntries();
+                } else {
+                    alert(result);
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                alert("Could not delete diary entry.");
+            });
+    }
+
+    document.getElementById("searchEntries").addEventListener("input", displayEntries);
+    document.getElementById("categoryFilter").addEventListener("change", displayEntries);
+
+    loadEntries();
+</script>
+</body>
+</html>

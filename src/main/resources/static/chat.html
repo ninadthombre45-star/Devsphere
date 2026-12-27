@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DevSphere | Chat</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="js/ui.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/look.js"></script>
+    <script src="js/shell.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            Dev<span>Sphere</span>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="dashboard.html" class="nav-link">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="projects.html" class="nav-link">
+                <span>▣</span> Projects
+            </a>
+
+            <a href="chat.html" class="nav-link active">
+                <span>◉</span> Messages
+            </a>
+
+            <a href="diary.html" class="nav-link">
+                <span>▤</span> Diary
+            </a>
+
+            <a href="profile.html" class="nav-link">
+                <span>◎</span> Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-profile">
+                <div class="avatar" id="myAvatar">U</div>
+
+                <div>
+                    <strong id="myUsername">User</strong>
+                    <small>DevSphere Member</small>
+                </div>
+            </div>
+
+            <a href="login.html" class="logout-link" id="logoutLink">
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CHAT -->
+
+    <main class="chat-layout">
+
+        <!-- CONTACTS -->
+
+        <section class="contacts-panel">
+
+            <div class="contacts-header">
+                <h2>Messages</h2>
+                <p>Connect with developers</p>
+            </div>
+
+            <div class="search-box">
+                <input
+                        type="text"
+                        id="userSearch"
+                        placeholder="Search people..."
+                >
+            </div>
+
+            <div class="contact-heading">
+                ALL DEVELOPERS
+            </div>
+
+            <div class="user-list" id="userList">
+
+                <div class="loading-text">
+                    Loading developers...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAT WINDOW -->
+
+        <section class="conversation-panel">
+
+            <div class="empty-chat" id="emptyChat">
+
+                <div class="empty-icon">✉</div>
+
+                <h2>Your developer community awaits.</h2>
+
+                <p>
+                    Select a developer from the left to start a conversation.
+                </p>
+
+            </div>
+
+
+            <div class="active-chat" id="activeChat" style="display:none;">
+
+                <!-- CHAT HEADER -->
+
+                <header class="chat-header">
+
+                    <div class="chat-person">
+
+                        <div class="avatar large" id="chatAvatar">
+                            U
+                        </div>
+
+                        <div>
+                            <h3 id="chatName">Developer</h3>
+                            <p id="chatUsername">@username</p>
+                        </div>
+
+                    </div>
+
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="status-dot"></span>
+                        Connecting...
+                    </div>
+
+                </header>
+
+
+                <!-- MESSAGES -->
+
+                <div class="messages-container" id="messagesContainer">
+
+                    <div class="welcome-message">
+                        Start your conversation!
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGE INPUT -->
+
+                <form class="message-form" id="messageForm">
+
+                    <input
+                            type="text"
+                            id="messageInput"
+                            placeholder="Write a message..."
+                            maxlength="2000"
+                            autocomplete="off"
+                            required
+                            disabled
+                    >
+
+                    <button
+                            type="submit"
+                            id="sendButton"
+                            disabled
+                    >
+                        Send ➤
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- STOMP LIBRARY -->
+
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.1.1/bundles/stomp.umd.min.js"></script>
+
+<!-- OUR JAVASCRIPT -->
+
+<script src="js/chat.js"></script>
+
+</body>
+</html>

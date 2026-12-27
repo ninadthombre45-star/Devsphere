@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DevSphere | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                    radial-gradient(circle at 15% 10%, rgba(117, 65, 255, 0.14), transparent 35%),
+                    radial-gradient(circle at 90% 90%, rgba(38, 100, 255, 0.12), transparent 35%),
+                    linear-gradient(135deg, #080817, #11102b 55%, #080817);
+            color: white;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            padding: 30px 20px;
+            background: rgba(19, 18, 43, 0.75);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            padding: 0 10px;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, #a879ff, #6c8cff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-subtitle {
+            font-size: 11px;
+            color: #77758f;
+            padding: 0 10px;
+            margin-bottom: 42px;
+        }
+
+        .nav-heading {
+            color: #77758f;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 14px;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #a6a5c1;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.25s ease;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(139, 92, 246, 0.12);
+            color: white;
+        }
+
+        .nav-menu a.active {
+            background: linear-gradient(
+                    110deg,
+                    rgba(130, 71, 245, 0.25),
+                    rgba(83, 109, 255, 0.15)
+            );
+            color: white;
+            border: 1px solid rgba(151, 115, 255, 0.18);
+            box-shadow: 0 5px 20px rgba(111, 75, 255, 0.08);
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .sidebar-bottom a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #ff8998;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .sidebar-bottom a:hover {
+            background: rgba(239, 68, 68, 0.10);
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 35px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .welcome h1 {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #9998b5;
+            font-size: 13px;
+        }
+
+        .profile-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(255, 255, 255, 0.04);
+            color: white;
+            border-radius: 11px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .avatar {
+            width: 41px;
+            height: 41px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8247f5, #536dff);
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background:
+                    radial-gradient(circle at 85% 20%, rgba(133, 87, 255, 0.30), transparent 35%),
+                    linear-gradient(115deg, rgba(73, 43, 140, 0.42), rgba(39, 57, 120, 0.30));
+            margin-bottom: 30px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #c0bddb;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 22px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 12px 19px;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #8247f5, #536dff);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(111, 75, 255, 0.35);
+        }
+
+        /* STAT CARDS */
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            padding: 21px;
+            border-radius: 15px;
+            background: rgba(19, 18, 43, 0.70);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: 0.25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(151, 115, 255, 0.35);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 11px;
+            background: rgba(139, 92, 246, 0.15);
+            font-size: 18px;
+            margin-bottom: 17px;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .stat-card p {
+            color: #9998b5;
+            font-size: 12px;
+        }
+
+        /* LOWER SECTIONS */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            padding: 23px;
+            border-radius: 16px;
+            background: rgba(19, 18, 43, 0.70);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 21px;
+        }
+
+        .panel-header h3 {
+            font-size: 15px;
+        }
+
+        .view-all {
+            color: #a985ff;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        .project-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .project-item:last-child {
+            border-bottom: none;
+        }
+
+        .project-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(139, 92, 246, 0.15);
+            border-radius: 11px;
+            font-size: 18px;
+        }
+
+        .project-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .project-details h4 {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .project-details p {
+            color: #8886a3;
+            font-size: 11px;
+        }
+
+        .status {
+            font-size: 10px;
+            padding: 6px 9px;
+            border-radius: 20px;
+            color: #a98cff;
+            background: rgba(139, 92, 246, 0.13);
+            white-space: nowrap;
+        }
+
+        /* QUICK ACTIONS */
+
+        .action-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .action-button {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.025);
+            text-decoration: none;
+            color: #d8d5ec;
+            font-size: 12px;
+            transition: 0.25s;
+        }
+
+        .action-button:hover {
+            background: rgba(139, 92, 246, 0.12);
+            border-color: rgba(151, 115, 255, 0.30);
+            transform: translateX(3px);
+        }
+
+        .action-button span {
+            font-size: 17px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+                padding: 18px;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .sidebar-subtitle,
+            .nav-heading,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .logo {
+                margin-bottom: 17px;
+            }
+
+            .nav-menu {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 5px;
+            }
+
+            .nav-menu a {
+                white-space: nowrap;
+                padding: 11px;
+            }
+
+            .main-content {
+                padding: 25px 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .welcome h1 {
+                font-size: 21px;
+            }
+
+            .hero {
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h3 {
+                font-size: 21px;
+            }
+
+            .hero h2 {
+                font-size: 21px;
+            }
+
+            .welcome p {
+                max-width: 210px;
+                line-height: 1.6;
+            }
+
+            .profile-area {
+                gap: 7px;
+            }
+        }
+
+    </style>
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="js/ui.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/look.js"></script>
+    <script src="js/shell.js"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">Dev<span>Sphere</span></div>
+
+        <p class="sidebar-subtitle">
+            Your developer workspace
+        </p>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav class="nav-menu">
+
+            <a href="dashboard.html" class="active">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="projects.html">
+                <span class="nav-icon">▣</span>
+                My Projects
+            </a>
+
+            <a href="chat.html">
+                <span class="nav-icon">☏</span>
+                Community Chat
+            </a>
+
+            <a href="diary.html">
+                <span class="nav-icon">▤</span>
+                Developer Diary
+            </a>
+
+            <a href="vault.html">
+                <span class="nav-icon">⌘</span>
+                Code Vault
+            </a>
+
+            <a href="profile.html">
+                <span class="nav-icon">◎</span>
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="login.html" onclick="logout()">
+                <span class="nav-icon">⇥</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="welcome">
+
+                <h1>Welcome to DevSphere 👋</h1>
+
+                <p>
+                    Your workspace is ready. Let's build something amazing.
+                </p>
+
+            </div>
+
+            <div class="profile-area">
+
+                <button class="notification" title="Notifications">
+                    ♧
+                </button>
+
+                <a href="profile.html" class="avatar" id="avatar" style="overflow:hidden;color:white;text-decoration:none">D</a>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <h2>Build. Connect. Innovate. 🚀</h2>
+
+            <p>
+                Welcome to your personal developer workspace.
+                Manage your projects, connect with other developers,
+                save your code and track your progress — all in one place.
+            </p>
+
+            <a href="projects.html" class="hero-button">
+                Explore Workspace →
+            </a>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <h2 class="section-title">Your Overview</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">💻</div>
+
+                <h3 id="statProjects">--</h3>
+
+                <p>My Projects</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">✓</div>
+
+                <h3 id="statCompleted">--</h3>
+
+                <p>Completed Projects</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">⌘</div>
+
+                <h3 id="statVault">--</h3>
+
+                <p>Vault Items</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">✉</div>
+
+                <h3 id="statMessages">--</h3>
+
+                <p>Messages Received</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOWER CONTENT -->
+
+        <section class="content-grid">
+
+            <!-- RECENT PROJECTS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Recent Projects</h3>
+
+                    <a href="projects.html" class="view-all">
+                        View All →
+                    </a>
+
+                </div>
+
+                <div id="recentProjects">
+                    <p style="color:#8886a3;font-size:12px">Loading...</p>
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Quick Actions</h3>
+
+                </div>
+
+                <div class="action-list">
+
+                    <a href="projects.html" class="action-button">
+                        <span>＋</span>
+                        Create New Project
+                    </a>
+
+                    <a href="chat.html" class="action-button">
+                        <span>💬</span>
+                        Open Community Chat
+                    </a>
+
+                    <a href="diary.html" class="action-button">
+                        <span>📝</span>
+                        Write Developer Diary
+                    </a>
+
+                    <a href="vault.html" class="action-button">
+                        <span>⌘</span>
+                        Save Code Snippet
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    function logout() {
+
+        const confirmLogout = confirm("Are you sure you want to logout?");
+
+        if (!confirmLogout) {
+            event.preventDefault();
+            return;
+        }
+
+    }
+
+
+    const API_URL = "http://localhost:8081";
+    const userId = localStorage.getItem("userId");
+    const username = localStorage.getItem("username") || "D";
+
+    if (!userId) {
+        location.href = "login.html";
+    } else {
+        loadDashboard();
+    }
+
+    function getJson(path) {
+        return fetch(API_URL + path).then(r => {
+            if (!r.ok) throw new Error("Request failed: " + r.status);
+            return r.json();
+        });
+    }
+
+    function loadDashboard() {
+        const set = (id, value) => document.getElementById(id).textContent = value;
+        const id = encodeURIComponent(userId);
+
+        const avatar = document.getElementById("avatar");
+        avatar.textContent = username.charAt(0).toUpperCase();
+        const img = new Image();
+        img.alt = "Profile photo";
+        img.style.cssText = "width:100%;height:100%;object-fit:cover";
+        img.onload = () => avatar.replaceChildren(img);
+        img.src = `${API_URL}/profile/${id}/photo?t=${Date.now()}`;
+
+        getJson(`/profile/${id}/stats`)
+            .then(s => {
+                set("statProjects", s.projects);
+                set("statCompleted", s.completedProjects);
+                set("statVault", s.vaultItems);
+                set("statMessages", s.messages);
+            })
+            .catch(e => console.error(e));
+
+        getJson(`/myProjects/${id}`)
+            .then(showProjects)
+            .catch(() => set("recentProjects", "Could not load projects."));
+    }
+
+    function showProjects(projects) {
+        const box = document.getElementById("recentProjects");
+        box.textContent = projects.length ? "" : "No projects yet. Create your first one!";
+
+        const el = (tag, className, text) => {
+            const node = document.createElement(tag);
+            node.className = className;
+            if (text) node.textContent = text;
+            return node;
+        };
+
+        projects.sort((a, b) => b.id - a.id).slice(0, 3).forEach(p => {
+            const row = el("div", "project-item");
+            const details = el("div", "project-details");
+            details.append(el("h4", "", p.projectName), el("p", "", p.techStack || p.description || ""));
+            row.append(el("div", "project-icon", "💻"), details, el("span", "status", p.status));
+            box.appendChild(row);
+        });
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevSphere | Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            color: white;
+            background:
+                    radial-gradient(circle at 10% 20%, #32165d, transparent 40%),
+                    radial-gradient(circle at 90% 80%, #101c54, transparent 40%),
+                    #080817;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 500px;
+            padding: 50px 42px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 25px;
+            background: rgba(18, 16, 43, 0.78);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+            animation: appear 0.7s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .brand h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #9b83ff;
+        }
+
+        .brand p {
+            color: #aaa7c7;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h2 {
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .heading p {
+            color: #aaa7c7;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 650;
+            color: #dedcf3;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.13);
+            background: rgba(255,255,255,0.045);
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input:focus {
+            border-color: #9475ff;
+            box-shadow: 0 0 0 3px rgba(148,117,255,0.15);
+        }
+
+        input::placeholder {
+            color: #77758f;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #a995ff;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #7139c5, #4059d7);
+            color: white;
+            font-size: 14px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 10px 25px rgba(93,64,210,0.25);
+        }
+
+        .login-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+        }
+
+        .login-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            margin-top: 18px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .signup {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 13px;
+            color: #aaa7c7;
+        }
+
+        .signup a {
+            color: #a58aff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .signup a:hover {
+            color: #c2b1ff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #686681;
+            font-size: 11px;
+        }
+
+        @media (max-width: 500px) {
+            .login-card {
+                padding: 38px 25px;
+            }
+
+            .brand h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="js/ui.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/look.js"></script>
+    <script src="js/shell.js"></script>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="brand">
+        <h1>Dev<span>Sphere</span></h1>
+        <p>Your space. Your code. Your community.</p>
+    </div>
+
+    <div class="heading">
+        <h2>Welcome Back</h2>
+        <p>Login to continue your developer journey.</p>
+    </div>
+
+    <form id="loginForm">
+
+        <div class="form-group">
+            <label for="loginUsername">Username</label>
+            <input
+                    type="text"
+                    id="loginUsername"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="loginPassword">Password</label>
+
+            <div class="password-wrapper">
+                <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                >
+
+                <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                >
+                    SHOW
+                </button>
+            </div>
+        </div>
+
+        <button
+                type="submit"
+                class="login-button"
+                id="loginButton"
+        >
+            Login
+        </button>
+
+        <div
+                class="message"
+                id="loginMessage"
+                role="status"
+                aria-live="polite"
+        ></div>
+
+    </form>
+
+    <div class="signup">
+        Don't have an account?
+        <a href="signup.html">Create Account</a>
+    </div>
+
+    <div class="footer">
+        © 2026 DevSphere. Built for developers.
+    </div>
+
+</div>
+
+<script>
+
+    // =====================================
+    // 1. SHOW MESSAGE FUNCTION
+    // =====================================
+
+    function showMessage(elementId, message, type) {
+
+        const messageElement = document.getElementById(elementId);
+
+        messageElement.innerText = message;
+        messageElement.style.display = "block";
+
+        if (type === "success") {
+            messageElement.style.color = "#4ade80";
+        } else {
+            messageElement.style.color = "#f87171";
+        }
+    }
+
+
+    // =====================================
+    // 2. SHOW / HIDE PASSWORD
+    // =====================================
+
+    document.getElementById("togglePassword")
+        .addEventListener("click", function() {
+
+            const passwordInput =
+                document.getElementById("loginPassword");
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                this.innerText = "HIDE";
+            } else {
+                passwordInput.type = "password";
+                this.innerText = "SHOW";
+            }
+
+        });
+
+
+    // =====================================
+    // 3. LOGIN FORM
+    // =====================================
+
+    document.getElementById("loginForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const button =
+                document.getElementById("loginButton");
+
+            const username =
+                document.getElementById("loginUsername").value.trim();
+
+            const password =
+                document.getElementById("loginPassword").value;
+
+            const loginData = {
+                username: username,
+                password: password
+            };
+
+            // Disable button while request is processing
+            button.disabled = true;
+            button.innerText = "Logging in...";
+
+            // Hide previous message
+            document.getElementById("loginMessage").style.display = "none";
+
+
+            fetch("http://localhost:8081/login", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(loginData)
+
+            })
+
+                .then(response => {
+
+                    if (!response.ok) {
+                        throw new Error("Server error: " + response.status);
+                    }
+
+                    return response.json();
+
+                })
+
+                .then(result => {
+
+                    if (result.message === "Login Successful") {
+
+                        // Save logged-in user details
+                        localStorage.setItem("userId", result.userId);
+                        localStorage.setItem("username", result.username);
+
+                        showMessage(
+                            "loginMessage",
+                            "Login successful! Redirecting...",
+                            "success"
+                        );
+
+                        // Redirect to dashboard
+                        window.location.href = "dashboard.html";
+
+                    } else {
+
+                        showMessage(
+                            "loginMessage",
+                            result.message || "Invalid username or password",
+                            "error"
+                        );
+
+                        button.disabled = false;
+                        button.innerText = "Login";
+
+                    }
+
+                })
+
+                .catch(error => {
+
+                    console.error("Login Error:", error);
+
+                    showMessage(
+                        "loginMessage",
+                        "Unable to connect to server. Please try again.",
+                        "error"
+                    );
+
+                    button.disabled = false;
+                    button.innerText = "Login";
+
+                });
+
+        });
+
+</script>
+
+</body>
+</html>
